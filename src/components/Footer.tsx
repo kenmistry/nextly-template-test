@@ -112,7 +112,7 @@ export function Footer() {
 
         <div className="my-10 text-sm text-center text-gray-600 dark:text-gray-400">
           Copyright © {new Date().getFullYear()}
-          <span class="pr-4 pl-2">AAAAA</span>
+          <span className="pr-4 pl-2">AAAAA</span>
           <br />
           Illustrations from&nbsp;
           <a href="https://www.glazestock.com/" target="_blank" rel="noopener ">

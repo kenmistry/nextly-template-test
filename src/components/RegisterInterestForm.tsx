@@ -40,8 +40,11 @@ export const RegisterInterestForm = () => {
                 Country of Residence
               </span>
               <div className="relative">
-                <select className="w-full h-14 bg-white dark:bg-navy-muted border border-slate-200 dark:border-navy-border rounded-lg px-4 appearance-none focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all">
-                  <option selected>Select country</option>
+                <select
+                  className="w-full h-14 bg-white dark:bg-navy-muted border border-slate-200 dark:border-navy-border rounded-lg px-4 appearance-none focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all"
+                  defaultValue="Select country"
+                >
+                  <option>Select country</option>
                   <option>United States</option>
                   <option>United Kingdom</option>
                   <option>Singapore</option>
@@ -58,8 +61,11 @@ export const RegisterInterestForm = () => {
                 Nationality
               </span>
               <div className="relative">
-                <select className="w-full h-14 bg-white dark:bg-navy-muted border border-slate-200 dark:border-navy-border rounded-lg px-4 appearance-none focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all">
-                  <option selected>Select nationality</option>
+                <select
+                  className="w-full h-14 bg-white dark:bg-navy-muted border border-slate-200 dark:border-navy-border rounded-lg px-4 appearance-none focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all"
+                  defaultValue="Select nationality"
+                >
+                  <option>Select nationality</option>
                   <option>American</option>
                   <option>British</option>
                   <option>Singaporean</option>
@@ -84,8 +90,11 @@ export const RegisterInterestForm = () => {
                 Annual Income Level
               </span>
               <div className="relative">
-                <select className="w-full h-14 bg-white dark:bg-navy-muted border border-slate-200 dark:border-navy-border rounded-lg px-4 appearance-none focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all">
-                  <option selected>Select bracket</option>
+                <select
+                  className="w-full h-14 bg-white dark:bg-navy-muted border border-slate-200 dark:border-navy-border rounded-lg px-4 appearance-none focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all"
+                  defaultValue="Select bracket"
+                >
+                  <option>Select bracket</option>
                   <option>&lt; $50k</option>
                   <option>$50k - $100k</option>
                   <option>$100k - $500k</option>
