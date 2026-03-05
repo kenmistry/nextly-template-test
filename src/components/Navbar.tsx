@@ -5,7 +5,7 @@ import Image from "next/image";
 import { Disclosure } from "@headlessui/react";
 
 export const Navbar = () => {
-  const navigation = ["Product", "Features", "Pricing", "Company", "Blog"];
+  const navigation = ["Company", "Blog"];
 
   return (
     <div className="w-full">
@@ -79,10 +79,10 @@ export const Navbar = () => {
                     </Link>
                   ))}
                   <Link
-                    href="/"
+                    href="/#registration-section"
                     className="w-full px-6 py-2 mt-3 text-center text-white bg-indigo-600 rounded-md lg:ml-5"
                   >
-                    Get Started
+                    Register
                   </Link>
                 </>
               </Disclosure.Panel>

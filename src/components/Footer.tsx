@@ -4,8 +4,8 @@ import React from "react";
 import { Container } from "@/components/Container";
 
 export function Footer() {
-  const navigation = ["Product", "Features", "Pricing", "Company", "Blog"];
-  const legal = ["Terms", "Privacy", "Legal"];
+  const navigation = ["Company", "Blog"];
+  const legal = ["Terms", "Privacy"];
   return (
     <div id="footer-section" className="relative">
       <Container>
@@ -50,7 +50,7 @@ export function Footer() {
           </div>
 
           <div>
-            {/* <div className="flex flex-wrap w-full -mt-2 -ml-3 lg:ml-0">
+            <div className="flex flex-wrap w-full -mt-2 -ml-3 lg:ml-0">
               {navigation.map((item, index) => (
                 <Link
                   key={index}
@@ -60,7 +60,7 @@ export function Footer() {
                   {item}
                 </Link>
               ))}
-            </div> */}
+            </div>
           </div>
           <div>
             <div className="flex flex-wrap w-full -mt-2 -ml-3 lg:ml-0">
@@ -195,7 +195,7 @@ const Backlink = () => {
         />
       </svg>
 
-      <span>Web3Templates</span>
+      <span>AAAAA</span>
     </a>
   );
 };
