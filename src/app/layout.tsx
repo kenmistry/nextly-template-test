@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   description: "AAAAA description",
   icons: {
     icon: [
-      { url: "/icon.png" },
+      { url: "/favicon.ico" },
       new URL("/icon.png", "https://example.com"),
       { url: "/icon.png", media: "(prefers-color-scheme: dark)" },
     ],
