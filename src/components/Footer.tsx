@@ -29,7 +29,7 @@ export function Footer() {
             </div>
 
             <div className="max-w-md mt-4 text-gray-500 dark:text-gray-400">
-              AAAAA description goes here.
+              Premium Wealth Management • Institutional Grade
             </div>
 
             {/* <div className="mt-5">
