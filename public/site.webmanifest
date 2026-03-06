@@ -1,6 +1,14 @@
 {
-  "name": "AAAAA",
-  "short_name": "AAAAA app",
+  "name": "My Next.js Application",
+  "short_name": "Next.js App",
+  "description": "An application built with Next.js",
+  "start_url": "/",
+  "display": "standalone",
+  "scope": "/",
+  "lang": "en",
+  "dir": "ltr",
+  "theme_color": "aliceblue",
+  "background_color": "red",
   "icons": [
     {
       "src": "/android-chrome-192x192.png",
@@ -12,8 +20,5 @@
       "sizes": "512x512",
       "type": "image/png"
     }
-  ],
-  "theme_color": "#ffffff",
-  "background_color": "#ffffff",
-  "display": "standalone"
+  ]
 }
