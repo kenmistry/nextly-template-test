@@ -9,7 +9,7 @@ interface ContainerProps {
 export function Container(props: Readonly<ContainerProps>) {
   return (
     <div
-      id={`${props.idName ? props.idName : ""}`}
+      id={props.idName || undefined}
       className={`container p-8 mx-auto xl:px-0 ${
         props.className ? props.className : ""
       }`}
