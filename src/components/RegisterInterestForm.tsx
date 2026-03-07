@@ -10,6 +10,17 @@ export const RegisterInterestForm = () => {
   const [isMounted, setIsMounted] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isAccordionOpen, setIsAccordionOpen] = useState(false);
+  const [formErrors, setFormErrors] = useState<{
+    fullName?: string;
+    email?: string;
+    countryOfResidence?: string;
+    nationality?: string;
+    annualIncomeLevel?: string;
+    sourceOfWealth?: string;
+    primaryPurpose?: string;
+    investmentGoals?: string;
+    termsAccepted?: string;
+  }>({});
   const [submittedData, setSubmittedData] = useState<{
     fullName: string;
     email: string;
@@ -27,11 +38,86 @@ export const RegisterInterestForm = () => {
     { value: "holding", label: "Holding", icon: "account_balance_wallet" },
   ];
 
+  const validateEmail = (email: string): boolean => {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(email);
+  };
+
+  const validateForm = (formElement: HTMLFormElement): boolean => {
+    const formData = new FormData(formElement);
+    const errors: typeof formErrors = {};
+
+    const fullName = (formData.get("fullName") as string) ?? "";
+    if (!fullName.trim()) {
+      errors.fullName = "Full name is required";
+    }
+
+    const email = (formData.get("email") as string) ?? "";
+    if (!email) {
+      errors.email = "Email address is required";
+    } else if (!validateEmail(email)) {
+      errors.email = "Please enter a valid email address";
+    }
+
+    const countryOfResidence =
+      (formData.get("countryOfResidence") as string) ?? "";
+    if (!countryOfResidence) {
+      errors.countryOfResidence = "Country of residence is required";
+    }
+
+    const nationality = (formData.get("nationality") as string) ?? "";
+    if (!nationality) {
+      errors.nationality = "Nationality is required";
+    }
+
+    const annualIncomeLevel =
+      (formData.get("annualIncomeLevel") as string) ?? "";
+    if (!annualIncomeLevel) {
+      errors.annualIncomeLevel = "Annual income level is required";
+    }
+
+    const sourceOfWealth = (formData.get("sourceOfWealth") as string) ?? "";
+    if (!sourceOfWealth.trim()) {
+      errors.sourceOfWealth = "Source of wealth is required";
+    }
+
+    const primaryPurposeRaw = formData.get("primaryPurpose");
+    let parsedPrimaryPurpose: string[] = [];
+    if (typeof primaryPurposeRaw === "string" && primaryPurposeRaw.length > 0) {
+      try {
+        parsedPrimaryPurpose = JSON.parse(primaryPurposeRaw);
+      } catch {
+        parsedPrimaryPurpose = [];
+      }
+    }
+    if (parsedPrimaryPurpose.length === 0) {
+      errors.primaryPurpose = "Please select at least one primary purpose";
+    }
+
+    const investmentGoals = (formData.get("investmentGoals") as string) ?? "";
+    if (!investmentGoals.trim()) {
+      errors.investmentGoals = "Investment goals are required";
+    }
+
+    const termsAccepted = formData.get("terms") === "on";
+    if (!termsAccepted) {
+      errors.termsAccepted = "You must accept the terms and conditions";
+    }
+
+    setFormErrors(errors);
+    return Object.keys(errors).length === 0;
+  };
+
   useEffect(() => {
     setIsMounted(true);
   }, []);
 
   const openPreviewFromForm = (formElement: HTMLFormElement) => {
+    // Validate all form fields
+    if (!validateForm(formElement)) {
+      return;
+    }
+
     const formData = new FormData(formElement);
     const primaryPurposeRaw = formData.get("primaryPurpose");
 
@@ -93,22 +179,42 @@ export const RegisterInterestForm = () => {
                   Full Name
                 </span>
                 <input
-                  className="w-full h-14 bg-white dark:bg-navy-muted border border-slate-200 dark:border-navy-border rounded-lg px-4 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all placeholder:text-slate-400 dark:placeholder:text-slate-500"
+                  className={`w-full h-14 bg-white dark:bg-navy-muted border rounded-lg px-4 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all placeholder:text-slate-400 dark:placeholder:text-slate-500 ${
+                    formErrors.fullName
+                      ? "border-red-500 dark:border-red-500 focus:ring-red-500"
+                      : "border-slate-200 dark:border-navy-border"
+                  }`}
                   name="fullName"
                   placeholder="John Doe"
                   type="text"
+                  required
                 />
+                {formErrors.fullName && (
+                  <span className="mt-1 block text-xs font-medium text-red-500">
+                    {formErrors.fullName}
+                  </span>
+                )}
               </label>
               <label className="block">
                 <span className="text-sm font-semibold mb-2 block ml-1">
                   Email Address
                 </span>
                 <input
-                  className="w-full h-14 bg-white dark:bg-navy-muted border border-slate-200 dark:border-navy-border rounded-lg px-4 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all placeholder:text-slate-400 dark:placeholder:text-slate-500"
+                  className={`w-full h-14 bg-white dark:bg-navy-muted border rounded-lg px-4 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all placeholder:text-slate-400 dark:placeholder:text-slate-500 ${
+                    formErrors.email
+                      ? "border-red-500 dark:border-red-500 focus:ring-red-500"
+                      : "border-slate-200 dark:border-navy-border"
+                  }`}
                   name="email"
                   placeholder="john@example.com"
                   type="email"
+                  required
                 />
+                {formErrors.email && (
+                  <span className="mt-1 block text-xs font-medium text-red-500">
+                    {formErrors.email}
+                  </span>
+                )}
               </label>
               {/* Residency & Nationality */}
               <label className="block">
@@ -117,9 +223,14 @@ export const RegisterInterestForm = () => {
                 </span>
                 <div className="relative">
                   <select
-                    className="w-full h-14 bg-white dark:bg-navy-muted border border-slate-200 dark:border-navy-border rounded-lg px-4 appearance-none focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all placeholder:text-slate-400 dark:placeholder:text-slate-500"
+                    className={`w-full h-14 bg-white dark:bg-navy-muted border rounded-lg px-4 appearance-none focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all placeholder:text-slate-400 dark:placeholder:text-slate-500 ${
+                      formErrors.countryOfResidence
+                        ? "border-red-500 dark:border-red-500 focus:ring-red-500"
+                        : "border-slate-200 dark:border-navy-border"
+                    }`}
                     defaultValue=""
                     name="countryOfResidence"
+                    required
                   >
                     <option value="">Select country</option>
                     <option>United States</option>
@@ -132,6 +243,11 @@ export const RegisterInterestForm = () => {
                     expand_more
                   </span>
                 </div>
+                {formErrors.countryOfResidence && (
+                  <span className="mt-1 block text-xs font-medium text-red-500">
+                    {formErrors.countryOfResidence}
+                  </span>
+                )}
               </label>
               <label className="block">
                 <span className="text-sm font-semibold mb-2 block ml-1">
@@ -139,9 +255,14 @@ export const RegisterInterestForm = () => {
                 </span>
                 <div className="relative">
                   <select
-                    className="w-full h-14 bg-white dark:bg-navy-muted border border-slate-200 dark:border-navy-border rounded-lg px-4 appearance-none focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all"
+                    className={`w-full h-14 bg-white dark:bg-navy-muted border rounded-lg px-4 appearance-none focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all ${
+                      formErrors.nationality
+                        ? "border-red-500 dark:border-red-500 focus:ring-red-500"
+                        : "border-slate-200 dark:border-navy-border"
+                    }`}
                     defaultValue=""
                     name="nationality"
+                    required
                   >
                     <option value="">Select nationality</option>
                     <option>American</option>
@@ -154,6 +275,11 @@ export const RegisterInterestForm = () => {
                     expand_more
                   </span>
                 </div>
+                {formErrors.nationality && (
+                  <span className="mt-1 block text-xs font-medium text-red-500">
+                    {formErrors.nationality}
+                  </span>
+                )}
               </label>
             </div>
           </div>
@@ -169,9 +295,14 @@ export const RegisterInterestForm = () => {
                 </span>
                 <div className="relative">
                   <select
-                    className="w-full h-14 bg-white dark:bg-navy-muted border border-slate-200 dark:border-navy-border rounded-lg px-4 appearance-none focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all"
+                    className={`w-full h-14 bg-white dark:bg-navy-muted border rounded-lg px-4 appearance-none focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all ${
+                      formErrors.annualIncomeLevel
+                        ? "border-red-500 dark:border-red-500 focus:ring-red-500"
+                        : "border-slate-200 dark:border-navy-border"
+                    }`}
                     defaultValue=""
                     name="annualIncomeLevel"
+                    required
                   >
                     <option value="">Select bracket</option>
                     <option>&lt; $50k</option>
@@ -183,17 +314,32 @@ export const RegisterInterestForm = () => {
                     payments
                   </span>
                 </div>
+                {formErrors.annualIncomeLevel && (
+                  <span className="mt-1 block text-xs font-medium text-red-500">
+                    {formErrors.annualIncomeLevel}
+                  </span>
+                )}
               </label>
               <label className="block">
                 <span className="text-sm font-semibold mb-2 block ml-1">
                   Source of Wealth
                 </span>
                 <input
-                  className="w-full h-14 bg-white dark:bg-navy-muted border border-slate-200 dark:border-navy-border rounded-lg px-4 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all"
+                  className={`w-full h-14 bg-white dark:bg-navy-muted border rounded-lg px-4 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all ${
+                    formErrors.sourceOfWealth
+                      ? "border-red-500 dark:border-red-500 focus:ring-red-500"
+                      : "border-slate-200 dark:border-navy-border"
+                  }`}
                   name="sourceOfWealth"
                   placeholder="e.g. Salary, Business, Investments"
                   type="text"
+                  required
                 />
+                {formErrors.sourceOfWealth && (
+                  <span className="mt-1 block text-xs font-medium text-red-500">
+                    {formErrors.sourceOfWealth}
+                  </span>
+                )}
               </label>
               {/* Intentions */}
               <label className="block">
@@ -204,30 +350,57 @@ export const RegisterInterestForm = () => {
                   options={primaryPurposeList}
                   name="primaryPurpose"
                 />
+                {formErrors.primaryPurpose && (
+                  <span className="mt-1 mb-2 block text-xs font-medium text-red-500">
+                    {formErrors.primaryPurpose}
+                  </span>
+                )}
                 <textarea
-                  className="w-full bg-white dark:bg-navy-muted border border-slate-200 dark:border-navy-border rounded-lg p-4 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all resize-none"
+                  className={`w-full bg-white dark:bg-navy-muted border rounded-lg mt-1 p-4 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all resize-none ${
+                    formErrors.investmentGoals
+                      ? "border-red-500 dark:border-red-500 focus:ring-red-500"
+                      : "border-slate-200 dark:border-navy-border"
+                  }`}
                   name="investmentGoals"
                   placeholder="Tell us more about your investment goals..."
                   rows={3}
+                  required
                 ></textarea>
+                {formErrors.investmentGoals && (
+                  <span className="mt-1 block text-xs font-medium text-red-500">
+                    {formErrors.investmentGoals}
+                  </span>
+                )}
               </label>
             </div>
           </div>
           {/* Privacy & Consent */}
-          <div className="flex gap-3 py-2 sm:w-3/5 md:w-5/7 lg:w-7/9 mx-auto">
-            <input
-              className="mt-1 mr-5 rounded border-slate-300 dark:border-navy-border text-primary focus:ring-primary bg-white dark:bg-navy-muted"
-              id="terms"
-              name="terms"
-              type="checkbox"
-            />
-            <label
-              className="text-xs text-slate-500 dark:text-slate-400 leading-tight"
-              htmlFor="terms"
-            >
-              I agree to AAAAA processing my personal data according to the
-              Privacy Policy and confirm I am over 18 years of age.
-            </label>
+          <div className="flex gap-3 py-2 sm:w-3/5 md:w-5/7 lg:w-7/9 mx-auto flex-col">
+            <div className="flex gap-3">
+              <input
+                className={`mt-1 mr-2 sm:mr-3 rounded text-primary focus:ring-primary bg-white dark:bg-navy-muted ${
+                  formErrors.termsAccepted
+                    ? "border-red-500 dark:border-red-500 focus:ring-red-500"
+                    : "border-slate-300 dark:border-navy-border"
+                }`}
+                id="terms"
+                name="terms"
+                type="checkbox"
+                required
+              />
+              <label
+                className="text-xs text-slate-500 dark:text-slate-400 leading-tight"
+                htmlFor="terms"
+              >
+                I agree to AAAAA processing my personal data according to the
+                Privacy Policy and confirm I am over 18 years of age.
+              </label>
+            </div>
+            {formErrors.termsAccepted && (
+              <span className="text-xs font-medium text-red-500 ml-6">
+                {formErrors.termsAccepted}
+              </span>
+            )}
           </div>
           {/* Submit Button */}
           <div className="py-2 sm:w-3/5 md:w-5/7 lg:w-7/9 mx-auto">
@@ -346,7 +519,7 @@ export const RegisterInterestForm = () => {
                     </div>
                   </button>
                   {isAccordionOpen && (
-                    <div className="py-6 space-y-4 text-base text-slate-700 dark:text-slate-200 bg-slate-50/50 dark:bg-slate-800/30 rounded-b-lg px-6">
+                    <div className="py-6 space-y-4 text-base text-slate-700 dark:text-slate-200 bg-slate-50/50 dark:bg-slate-800/30 rounded-b-lg px-6 text-align-left">
                       <p>
                         Full Name:
                         <span

@@ -4,12 +4,12 @@ import React from "react";
 import { Container } from "@/components/Container";
 
 export function Footer() {
-  const navigation = ["Company", "Blog"];
-  const legal = ["Terms", "Privacy"];
+  // const navigation = [""];
+  // const legal = [""];
   return (
-    <div id="footer-section" className="relative">
+    <div id="footer-section" className="relative w-full">
       <Container>
-        <div className="grid max-w-screen-xl grid-cols-1 gap-10 pt-10 mx-auto mt-5 border-t border-gray-100 dark:border-trueGray-700 lg:grid-cols-5">
+        {/* <div className="grid max-w-screen-xl grid-cols-1 gap-10 pt-10 mx-auto mt-5 border-t border-gray-100 dark:border-trueGray-700 lg:grid-cols-5">
           <div className="lg:col-span-2">
             <div>
               {" "}
@@ -18,7 +18,7 @@ export function Footer() {
                 className="flex items-center space-x-2 text-2xl font-medium text-indigo-500 dark:text-gray-100"
               >
                 <Image
-                  src="/icon.png"
+                  src="/icons/icon.png"
                   alt="N"
                   width="32"
                   height="32"
@@ -32,7 +32,7 @@ export function Footer() {
               Premium Wealth Management • Institutional Grade
             </div>
 
-            {/* <div className="mt-5">
+            <div className="mt-5">
               <a
                 href="https://vercel.com/?utm_source=web3templates&utm_campaign=oss"
                 target="_blank"
@@ -46,7 +46,7 @@ export function Footer() {
                   height="44"
                 />
               </a>
-            </div> */}
+            </div>
           </div>
 
           <div>
@@ -62,6 +62,7 @@ export function Footer() {
               ))}
             </div>
           </div>
+
           <div>
             <div className="flex flex-wrap w-full -mt-2 -ml-3 lg:ml-0">
               {legal.map((item, index) => (
@@ -75,8 +76,9 @@ export function Footer() {
               ))}
             </div>
           </div>
-          <div className="">
-            <div>Follow us</div>
+
+          <div>
+            <p>Follow us</p>
             <div className="flex mt-5 space-x-5 text-gray-400 dark:text-gray-500">
               <a
                 href="https://twitter.com/web3templates"
@@ -108,16 +110,25 @@ export function Footer() {
               </a>
             </div>
           </div>
-        </div>
+        </div> */}
 
-        <div className="my-10 text-sm text-center text-gray-600 dark:text-gray-400">
-          Copyright © {new Date().getFullYear()}
-          <span className="pr-4 pl-2">AAAAA</span>
-          <br />
-          Illustrations from&nbsp;
-          <a href="https://www.glazestock.com/" target="_blank" rel="noopener ">
-            Glazestock
-          </a>
+        <div className="mx-auto mb-2 flex w-full max-w-3xl flex-col items-center justify-center px-6 text-center">
+          <Link
+            href="/"
+            className="flex items-center justify-center gap-2 text-xl sm:text-2xl font-medium leading-none text-indigo-500 dark:text-gray-100"
+          >
+            <Image
+              src="/icons/icon.png"
+              alt="N"
+              width="32"
+              height="32"
+              className="h-8 w-8"
+            />
+            <span className="leading-none">AAAAA</span>
+          </Link>
+          <p className="mt-4 text-sm sm:text-base text-gray-500 dark:text-gray-400">
+            Premium Wealth Management • Institutional Grade
+          </p>
         </div>
       </Container>
       {/* <Backlink /> */}

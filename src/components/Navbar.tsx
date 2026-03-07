@@ -5,7 +5,7 @@ import Image from "next/image";
 import { Disclosure } from "@headlessui/react";
 
 export const Navbar = () => {
-  const navigation = ["Company", "Blog"];
+  const navigation = [""];
 
   return (
     <div className="w-full">
@@ -15,7 +15,7 @@ export const Navbar = () => {
           <span className="flex items-center space-x-2 text-2xl font-medium text-indigo-500 dark:text-gray-100">
             <span>
               <Image
-                src="/icon.png"
+                src="/icons/icon.png"
                 width="32"
                 alt="N"
                 height="32"
@@ -28,7 +28,7 @@ export const Navbar = () => {
 
         {/* get started  */}
         <div className="gap-3 nav__item mr-2 lg:flex ml-auto lg:ml-0 lg:order-2">
-          <ThemeChanger />
+          {/* <ThemeChanger /> */}
           <div className="hidden mr-3 lg:flex nav__item">
             <Link
               href="#registration-section"

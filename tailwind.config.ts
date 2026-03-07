@@ -1,7 +1,6 @@
 import type { Config } from "tailwindcss";
-
-const defaultTheme = require("tailwindcss/defaultTheme");
-const colors = require("tailwindcss/colors");
+import colors from "tailwindcss/colors";
+import defaultTheme from "tailwindcss/defaultTheme";
 
 const config: Config = {
   mode: "jit",
@@ -10,7 +9,7 @@ const config: Config = {
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
   ],
-  darkMode: "class", // or 'media' or 'class'
+  darkMode: "class",
   theme: {
     extend: {
       colors: {
@@ -20,12 +19,13 @@ const config: Config = {
         "background-dark": "#0D1B2A",
         "navy-muted": "#1a2e42",
         "navy-border": "#2c3e50",
+        mint: "#2BEE6C",
       },
     },
     fontFamily: {
       display: ["Inter", "sans-serif"],
       sans: ["Inter", ...defaultTheme.fontFamily.sans],
-      stock: [defaultTheme.fontFamily.sans],
+      stock: [...defaultTheme.fontFamily.sans],
     },
     borderRadius: {
       DEFAULT: "12px",
@@ -39,4 +39,5 @@ const config: Config = {
   },
   plugins: [],
 };
+
 export default config;
