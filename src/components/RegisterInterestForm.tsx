@@ -9,6 +9,7 @@ export const RegisterInterestForm = () => {
   const formRef = useRef<HTMLFormElement>(null);
   const [isMounted, setIsMounted] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isAccordionOpen, setIsAccordionOpen] = useState(false);
   const [submittedData, setSubmittedData] = useState<{
     fullName: string;
     email: string;
@@ -69,6 +70,11 @@ export const RegisterInterestForm = () => {
     }
 
     openPreviewFromForm(formRef.current);
+  };
+
+  const handleCloseModal = () => {
+    setIsModalOpen(false);
+    setIsAccordionOpen(false);
   };
 
   return (
@@ -246,72 +252,187 @@ export const RegisterInterestForm = () => {
         isModalOpen &&
         submittedData &&
         createPortal(
-          <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4">
+          <div className="fixed inset-0 z-[9999] flex items-center justify-center">
             <div
               className="absolute inset-0 bg-slate-900/60"
-              onClick={() => setIsModalOpen(false)}
+              onClick={handleCloseModal}
             />
             <div
               aria-modal="true"
-              className="relative w-full max-w-xl rounded-xl bg-white dark:bg-navy-muted border border-slate-200 dark:border-navy-border shadow-2xl"
+              className="relative w-full h-full bg-white dark:bg-navy-muted shadow-2xl overflow-y-auto"
               role="dialog"
             >
-              <div className="px-6 py-4 border-b border-slate-200 dark:border-navy-border flex items-center justify-between">
-                <h4 className="text-base font-bold">Submission Preview</h4>
-                <button
-                  className="text-slate-500 hover:text-slate-700 dark:text-slate-300 dark:hover:text-white"
-                  onClick={() => setIsModalOpen(false)}
-                  type="button"
-                >
-                  Close
-                </button>
-              </div>
-              <div className="px-6 py-5 space-y-3 text-sm text-slate-700 dark:text-slate-200">
-                <p>
-                  <strong>Full Name:</strong> {submittedData.fullName || "-"}
+              <button
+                className="fixed top-6 right-6 z-10 w-10 h-10 flex items-center justify-center rounded-full bg-slate-100 dark:bg-navy-border text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
+                onClick={handleCloseModal}
+                type="button"
+                aria-label="Close modal"
+              >
+                <span className="material-symbols-outlined">close</span>
+              </button>
+              <div className="w-full bg-white dark:bg-slate-900/40 border border-slate-200 dark:border-slate-800 rounded-lg p-8 md:p-12 flex flex-col items-center text-center shadow-2xl md:w-2/5 lg:w-5/8 mx-auto my-4">
+                <div className="relative mb-8">
+                  <div className="absolute inset-0 bg-mint/20 blur-3xl rounded-full"></div>
+                  <div className="relative w-20 h-20 bg-mint/10 rounded-full flex items-center justify-center border border-mint/30 glow-mint">
+                    <span
+                      className="material-symbols-outlined text-mint text-5xl"
+                      style={{ fontVariationSettings: "'wght' 600" }}
+                    >
+                      check
+                    </span>
+                  </div>
+                </div>
+                <h1 className="text-3xl md:text-4xl font-bold mb-4 tracking-tight text-slate-900 dark:text-slate-100">
+                  Application Received
+                </h1>
+                <p className="text-slate-600 dark:text-slate-400 text-lg leading-relaxed max-w-sm mb-10">
+                  Our team will review your application and reach out to you via
+                  email shortly. Thank you for your interest in{" "}
+                  <span className="text-primary font-semibold">AAAAA</span>.
                 </p>
-                <p>
-                  <strong>Email Address:</strong> {submittedData.email || "-"}
-                </p>
-                <p>
-                  <strong>Country of Residence:</strong>{" "}
-                  {submittedData.countryOfResidence || "-"}
-                </p>
-                <p>
-                  <strong>Nationality:</strong>{" "}
-                  {submittedData.nationality || "-"}
-                </p>
-                <p>
-                  <strong>Annual Income Level:</strong>{" "}
-                  {submittedData.annualIncomeLevel || "-"}
-                </p>
-                <p>
-                  <strong>Source of Wealth:</strong>{" "}
-                  {submittedData.sourceOfWealth || "-"}
-                </p>
-                <p>
-                  <strong>Primary Purpose(s):</strong>{" "}
-                  {submittedData.primaryPurpose.length > 0
-                    ? submittedData.primaryPurpose.join(", ")
-                    : "-"}
-                </p>
-                <p>
-                  <strong>Investment Goals:</strong>{" "}
-                  {submittedData.investmentGoals || "-"}
-                </p>
-                <p>
-                  <strong>Terms Accepted:</strong>{" "}
-                  {submittedData.termsAccepted ? "Yes" : "No"}
-                </p>
-              </div>
-              <div className="px-6 py-4 border-t border-slate-200 dark:border-navy-border flex justify-end">
-                <button
-                  className="h-11 px-5 bg-primary hover:bg-primary/90 text-white font-semibold rounded-lg"
-                  onClick={() => setIsModalOpen(false)}
-                  type="button"
-                >
-                  Confirm
-                </button>
+                <div className="w-full grid grid-cols-1 gap-4 mb-10">
+                  <div className="bg-slate-50 dark:bg-slate-800/50 p-4 rounded-lg flex items-center gap-4 text-left border border-slate-100 dark:border-slate-800">
+                    <div className="bg-primary/10 p-2 rounded text-primary flex items-center justify-center">
+                      <span className="material-symbols-outlined w-6 h-6">
+                        mail
+                      </span>
+                    </div>
+                    <div>
+                      <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-500">
+                        Waitlist Status
+                      </p>
+                      <p className="text-sm font-medium text-slate-900 dark:text-slate-200">
+                        Confirmation email sent
+                      </p>
+                    </div>
+                  </div>
+                  <div className="bg-slate-50 dark:bg-slate-800/50 p-4 rounded-lg flex items-center gap-4 text-left border border-slate-100 dark:border-slate-800">
+                    <div className="bg-primary/10 p-2 rounded text-primary flex items-center justify-center">
+                      <span className="material-symbols-outlined w-6 h-6">
+                        schedule
+                      </span>
+                    </div>
+                    <div>
+                      <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-500">
+                        Estimated Review
+                      </p>
+                      <p className="text-sm font-medium text-slate-900 dark:text-slate-200">
+                        2-3 Business days
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="px-8 max-w-3xl mx-auto">
+                  <button
+                    className="w-full flex items-center justify-between py-4 text-left border-b border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors rounded-t-lg"
+                    onClick={() => setIsAccordionOpen(!isAccordionOpen)}
+                    type="button"
+                  >
+                    <div className="grid grid-cols-6 gap-3">
+                      <div className="col-span-4 col-start-1 col-end-5">
+                        <p className="text-base font-semibold text-slate-900 dark:text-slate-100">
+                          View Submitted Details
+                        </p>
+                      </div>
+                      <div className="col-span-2 col-end-7 flex items-center">
+                        <span className="text-sm text-slate-500 dark:text-slate-400">
+                          {isAccordionOpen ? "Hide" : "Show"}
+                        </span>
+                        <span className="material-symbols-outlined text-slate-600 dark:text-slate-400">
+                          {isAccordionOpen ? "expand_less" : "expand_more"}
+                        </span>
+                      </div>
+                    </div>
+                  </button>
+                  {isAccordionOpen && (
+                    <div className="py-6 space-y-4 text-base text-slate-700 dark:text-slate-200 bg-slate-50/50 dark:bg-slate-800/30 rounded-b-lg px-6">
+                      <p>
+                        Full Name:
+                        <span
+                          className={`pl-2 ${submittedData.fullName ? undefined : "font-bold italic"}`}
+                        >
+                          {submittedData.fullName || "Invalid input"}
+                        </span>
+                      </p>
+                      <p>
+                        Email Address:
+                        <span
+                          className={`pl-2 ${submittedData.email ? undefined : "font-bold italic"}`}
+                        >
+                          {submittedData.email || "Invalid input"}
+                        </span>
+                      </p>
+                      <p>
+                        Country of Residence:
+                        <span
+                          className={`pl-2 ${submittedData.countryOfResidence ? undefined : "font-bold italic"}`}
+                        >
+                          {submittedData.countryOfResidence || "Invalid input"}
+                        </span>
+                      </p>
+                      <p>
+                        Nationality:
+                        <span
+                          className={`pl-2 ${submittedData.nationality ? undefined : "font-bold italic"}`}
+                        >
+                          {submittedData.nationality || "Invalid input"}
+                        </span>
+                      </p>
+                      <p>
+                        Annual Income Level:
+                        <span
+                          className={`pl-2 ${submittedData.annualIncomeLevel ? undefined : "font-bold italic"}`}
+                        >
+                          {submittedData.annualIncomeLevel || "Invalid input"}
+                        </span>
+                      </p>
+                      <p>
+                        Source of Wealth:
+                        <span
+                          className={`pl-2 ${submittedData.sourceOfWealth ? undefined : "font-bold italic"}`}
+                        >
+                          {submittedData.sourceOfWealth || "Invalid input"}
+                        </span>
+                      </p>
+                      <p>
+                        Primary Purpose(s):
+                        <span
+                          className={`pl-2 ${submittedData.primaryPurpose.length > 0 ? undefined : "font-bold italic"}`}
+                        >
+                          {submittedData.primaryPurpose.length > 0
+                            ? submittedData.primaryPurpose.join(", ")
+                            : "Invalid input"}
+                        </span>
+                      </p>
+                      <p>
+                        Investment Goals:
+                        <span
+                          className={`pl-2 ${submittedData.investmentGoals ? undefined : "font-bold italic"}`}
+                        >
+                          {submittedData.investmentGoals || "Invalid input"}
+                        </span>
+                      </p>
+                      <p>
+                        Terms Accepted:
+                        <span
+                          className={`pl-2 ${submittedData.termsAccepted ? undefined : "font-bold italic"}`}
+                        >
+                          {submittedData.termsAccepted ? "Yes" : "No"}
+                        </span>
+                      </p>
+                    </div>
+                  )}
+                </div>
+                <div className="px-8 pt-6 border-t border-slate-200 dark:border-navy-border max-w-3xl mx-auto flex justify-end">
+                  <button
+                    className="h-12 px-6 bg-primary hover:bg-primary/90 text-white font-semibold rounded-lg transition-colors"
+                    onClick={handleCloseModal}
+                    type="button"
+                  >
+                    Done
+                  </button>
+                </div>
               </div>
             </div>
           </div>,
