@@ -16,13 +16,13 @@ export const metadata: Metadata = {
     icon: [
       { url: "/favicon.ico" },
       new URL("/icon.png", "https://example.com"),
-      { url: "/icon.png", media: "(prefers-color-scheme: dark)" },
+      { url: "/icons/icon.png", media: "(prefers-color-scheme: dark)" },
     ],
-    shortcut: ["/favicon-32x32.png"],
+    shortcut: ["/icons/favicon-32x32.png"],
     apple: [
-      { url: "/apple-touch-icon.png" },
+      { url: "/icons/apple-touch-icon.png" },
       {
-        url: "/android-chrome-192x192.png",
+        url: "/icons/android-chrome-192x192.png",
         sizes: "180x180",
         type: "image/png",
       },
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     other: [
       {
         rel: "apple-touch-icon-precomposed",
-        url: "/apple-touch-icon.png",
+        url: "/icons/apple-touch-icon.png",
       },
     ],
   },
